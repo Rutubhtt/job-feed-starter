@@ -1,0 +1,237 @@
+:root {
+  --bg: #f4f6fb;
+  --text: #18204a;
+  --muted: #5a617a;
+  --primary: #2b3fd6;
+  --border: #dde2ee;
+}
+
+body {
+  font-family: "Bricolage Grotesque", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.site-header {
+  padding: 1rem 0;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.intro {
+  padding: 1rem 0 1.5rem;
+}
+
+.intro h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.intro p {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* search + cities stay at the top while scrolling */
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.search-box .bi-search {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.search-box .form-control {
+  height: 3rem;
+  padding-left: 2.75rem;
+  border-radius: 12px;
+}
+
+.search-box .form-control:focus {
+  border-color: var(--primary);
+}
+
+.city-filter {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.city-chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 5px;
+}
+
+.city-chip {
+  white-space: nowrap;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.city-chip:hover {
+  border-color: var(--text);
+  background: #fff;
+  color: var(--text);
+}
+
+.chip-count {
+  margin-left: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.btn-check:checked + .city-chip {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-check:checked + .city-chip .chip-count {
+  color: #fff;
+}
+
+.btn-check:focus-visible + .city-chip {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.result-count {
+  margin: 1rem 0;
+  color: var(--muted);
+}
+
+/* job card */
+.job-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+}
+
+.job-card:hover,
+.job-card:focus-within {
+  border-color: var(--primary);
+}
+
+.company-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--logo-bg);
+  color: #fff;
+  font-weight: 700;
+}
+
+.company-name {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.job-title {
+  margin: 0.75rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.exp-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #cfe3ff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.exp-badge.is-fresher {
+  background: #ffe766;
+}
+
+.exp-badge.is-intern {
+  background: #a8f0d1;
+}
+
+.job-card .card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: none;
+  border-top: 2px dashed var(--border);
+}
+
+.posted {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.view-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.empty-state {
+  margin: 2rem 0;
+}
+
+.empty-state p {
+  color: var(--muted);
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* tablets and up */
+@media (min-width: 768px) {
+  .intro {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .intro h1 {
+    font-size: 3.5rem;
+  }
+
+  .search-box {
+    max-width: 36rem;
+  }
+
+  .city-chips {
+    flex-wrap: wrap;
+  }
+}
